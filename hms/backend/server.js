@@ -1,19 +1,38 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-const studentRoutes = require("./routes/studentRoutes");
-
 const app = express();
-app.use(cors());
+
+const studentRoutes = require("./routes/studentRoutes");
+const userRoutes = require("./routes/userRoutes");
+const roomRoutes = require("./routes/roomRoutes");
+const studentBookRoutes = require("./routes/studentBookRoutes");
+const wardenRoutes = require("./routes/wardenRoutes");
+const complaintRoutes = require("./routes/complaintRoutes");
+// ✅ Single, clean CORS setup
+app.use(
+  cors({
+    origin: "http://localhost:3000",
+    credentials: true,
+  })
+);
+
 app.use(express.json());
 
-// Connect DB
-mongoose.connect("mongodb+srv://hms:hms2520@cluster0.22yznvo.mongodb.net/hms")
-  .then(() => console.log("MongoDB Connected"))
-  .catch(err => console.log(err));
+// ✅ MongoDB Connection
+mongoose
+  .connect("mongodb+srv://hms:hms2520@cluster0.22yznvo.mongodb.net/hms")
+  .then(() => console.log("✅ MongoDB Connected"))
+  .catch((err) => console.error("❌ MongoDB Connection Error:", err));
 
-// Use Routes
-app.use("/students", studentRoutes);
+// ✅ Register Routes
+app.use("/api/student", studentRoutes);
+app.use("/api/rooms", roomRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/student-book", studentBookRoutes);
+app.use("/api/warden", wardenRoutes);
+app.use("/api/complaints", complaintRoutes);
 
-app.listen(5000, () => console.log("Server running http://localhost:5000"));
-
+app.listen(5000, () =>
+  console.log("🚀 Server running on http://localhost:5000")
+);
